@@ -6,6 +6,10 @@ eat, the rice is getting cold — she fried that chicken twice. Writes the
 line to /output/entry.txt.
 
 Deterministic: the same text on every run. Gate: 1-200 chars, one line.
+
+Second editing pass: the gate checks are now collected as a list of
+(name, passed) pairs and reported together, and the writer takes the
+checked text as an explicit parameter instead of reaching for a global.
 """
 
 import os
@@ -24,16 +28,37 @@ LINE = (
 )
 
 
+def gate_checks(text: str) -> list[tuple[str, bool]]:
+    """Collect every gate check as a (name, passed) pair.
+
+    Keeping the checks in one list means a failure can name all the
+    checks that failed at once, instead of stopping at the first one.
+    """
+    return [
+        ("not blank", bool(text.strip())),
+        ("single line", "\n" not in text and "\r" not in text),
+        ("length 1-200", 1 <= len(text) <= MAX_CHARS),
+    ]
+
+
 def build_line() -> str:
     """Return the line, enforcing the gate before anything is written."""
     text = LINE
-    if not text.strip():
-        raise ValueError("line must not be blank")
-    if "\n" in text or "\r" in text:
-        raise ValueError("line must be a single line")
-    if not 1 <= len(text) <= MAX_CHARS:
-        raise ValueError(f"line must be 1-200 characters, got {len(text)}")
+    checks = gate_checks(text)
+    failed = [name for name, passed in checks if not passed]
+    if failed:
+        raise ValueError(
+            f"line failed gate checks: {', '.join(failed)} "
+            f"(length {len(text)}, limit {MAX_CHARS})"
+        )
     return text
+
+
+def write_entry(text: str, path: str = OUTPUT_PATH) -> None:
+    """Write the checked text to path, with no trailing newline."""
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path, "w", encoding="utf-8", newline="") as f:
+        f.write(text)
 
 
 def main() -> None:
@@ -42,9 +67,7 @@ def main() -> None:
     except ValueError as exc:
         print(f"invalid line: {exc}", file=sys.stderr)
         raise SystemExit(1)
-    os.makedirs(os.path.dirname(OUTPUT_PATH), exist_ok=True)
-    with open(OUTPUT_PATH, "w", encoding="utf-8", newline="") as f:
-        f.write(line)
+    write_entry(line)
 
 
 if __name__ == "__main__":
