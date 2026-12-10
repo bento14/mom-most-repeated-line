@@ -1,31 +1,33 @@
-# Your Mom's Most Repeated Line
+# The Line Mom Says at Every Dinner
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE) [![Python 3](https://img.shields.io/badge/python-3-blue.svg)](main.py) [![Make.fun](https://img.shields.io/badge/Make.fun-bounty-green.svg)](https://make.fun)
+A v2 entry for Make.fun's "Your Mom's Most Repeated Line" bounty: the
+sentence that comes out of mom's mouth at the dinner table, night after
+night, while someone stares at a phone instead of a plate.
 
-Make.fun bounty entry: one line — the sentence your mom has repeated ten
-thousand times, word for word the way she says it.
-
-## The line
+## What she says
 
 > Taruh HP-nya, makan dulu — nasinya keburu dingin, ayamnya ibu goreng dua kali, masih juga nggak disentuh.
 
-("Put your phone down, kid — eat first, the rice is already cold, I fried
-that chicken twice.")
+In plain English: put the phone away and eat — the rice is going cold,
+she fried the chicken twice, and it still hasn't been touched.
 
-In Indonesian, the language mom actually says it in. One exact recurring
-moment (dinner table, phone in hand, rice going cold) plus one detail only
-this mom could say (she fried the chicken twice).
+## Why this version
 
-## How it works
+The v1 line said the same thing in writing; v2 says it the way it
+actually sounds out loud. "Keburu dingin" is what a mother says when
+the food is about to go cold, not "sudah dingin". And the ending lands
+the joke: after all that frying, the plate is still full.
 
-`main.py` writes the line (105 characters, one line, UTF-8) to
-`/output/entry.txt`. Deterministic — the same text on every run. It
-self-checks the gate (1–200 characters, single line, not blank) before
-writing.
+## Running it
 
-## Files
+python3 main.py
 
-- `main.py` — the entrypoint
-- `CANDIDATES.md` — the 15 drafted candidates and the 5-pass edit that
-  picked the final line
-- `LICENSE` — MIT
+It validates the line first — one line, 1–200 characters, ends with a
+full stop — then writes it to /output/entry.txt. Same bytes on every
+run; nothing is fetched, nothing is random.
+
+## Contents
+
+- main.py — the whole entry: the line, the gate, the write
+- CANDIDATES.md — how the v2 line was picked from the shortlist
+- LICENSE — MIT
